@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://armanibarbershop.com/sitemap.xml
