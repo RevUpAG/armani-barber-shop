@@ -47,7 +47,7 @@ T = {
     lang="en", locale="en_US", root="", url=DOMAIN + "/", other_url="es/", other_label="Español", other_lang="es",
     title="Armani Barber Shop | Barber in South Boston, MA 02127 – Fades, Haircuts & Shaves",
     desc="Armani Barber Shop at 399 Dorchester St, South Boston. Taper fades, scissor cuts, beard trims and razor shaves since 2010. Walk-ins welcome. Call (617) 269-0607 or book online.",
-    skip="Skip to content", n_services="Services", n_about="About", n_gallery="Gallery", n_reviews="Reviews", n_faq="FAQ", n_contact="Contact",
+    skip="Skip to content", menu="Menu", swipe="Swipe to see more", n_services="Services", n_about="About", n_gallery="Gallery", n_reviews="Reviews", n_faq="FAQ", n_contact="Contact",
     book="Book Appointment", call="Call " + PHONE, call_short="Call",
     eyebrow="South Boston · Since 2010",
     h1="The best barber shop in <em>Southie</em>",
@@ -89,7 +89,7 @@ T = {
     lang="es", locale="es_US", root="../", url=DOMAIN + "/es/", other_url="../", other_label="English", other_lang="en",
     title="Armani Barber Shop | Barbería en South Boston, MA 02127 – Fades, Cortes y Afeitados",
     desc="Armani Barber Shop en 399 Dorchester St, South Boston. Taper fades, cortes a tijera, barba y afeitado a navaja desde 2010. Sin cita o con reserva. Llama al (617) 269-0607.",
-    skip="Ir al contenido", n_services="Servicios", n_about="Nosotros", n_gallery="Galería", n_reviews="Reseñas", n_faq="Preguntas", n_contact="Contacto",
+    skip="Ir al contenido", menu="Menú", swipe="Desliza para ver más", n_services="Servicios", n_about="Nosotros", n_gallery="Galería", n_reviews="Reseñas", n_faq="Preguntas", n_contact="Contacto",
     book="Reservar Cita", call="Llamar " + PHONE, call_short="Llamar",
     eyebrow="South Boston · Desde 2010",
     h1="La mejor barbería de <em>Southie</em>",
@@ -165,12 +165,13 @@ TEMPLATE = """<!doctype html>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#top" aria-label="Armani Barber Shop"><img src="{{root}}assets/logo.png" alt="{{alt_logo}}" width="682" height="600"></a>
-    <nav aria-label="Main">
+    <nav id="nav" aria-label="Main">
       <a href="#services">{{n_services}}</a><a href="#about">{{n_about}}</a><a href="#gallery">{{n_gallery}}</a>
       <a href="#reviews">{{n_reviews}}</a><a href="#faq">{{n_faq}}</a><a href="#contact">{{n_contact}}</a>
     </nav>
     <a class="lang" href="{{other_url}}" hreflang="{{other_lang}}" lang="{{other_lang}}">{{other_label}}</a>
     <a class="btn" href="{{book}}" rel="noopener">{{book_label}}</a>
+    <button class="burger" aria-label="{{menu}}" aria-controls="nav" aria-expanded="false"><span></span></button>
   </div>
 </header>
 
@@ -235,7 +236,8 @@ TEMPLATE = """<!doctype html>
     <span class="eyebrow">{{g_eyebrow}}</span>
     <h2>{{g_h2}}</h2>
     <p class="lead">{{g_lead}}</p>
-    <div class="gallery">{{gallery_html}}</div>
+    <div class="gallery swipe">{{gallery_html}}</div>
+    <p class="hint">{{swipe}} →</p>
   </div>
 </section>
 
@@ -244,7 +246,8 @@ TEMPLATE = """<!doctype html>
     <span class="eyebrow">{{r_eyebrow}}</span>
     <h2>{{r_h2}}</h2>
     <p class="lead">{{r_lead}}</p>
-    <div class="cards">{{reviews_html}}</div>
+    <div class="cards swipe">{{reviews_html}}</div>
+    <p class="hint">{{swipe}} →</p>
   </div>
 </section>
 
@@ -303,6 +306,12 @@ TEMPLATE = """<!doctype html>
   <a class="btn ghost" href="tel:{{tel}}">{{call_short}}</a>
   <a class="btn" href="{{book}}" rel="noopener">{{book_label}}</a>
 </div>
+<script>
+const b = document.querySelector('.burger'), h = document.querySelector('header');
+const menu = open => { h.classList.toggle('open', open); b.setAttribute('aria-expanded', open); };
+b.onclick = () => menu(!h.classList.contains('open'));
+document.querySelectorAll('#nav a').forEach(a => a.onclick = () => menu(false));
+</script>
 </body>
 </html>
 """

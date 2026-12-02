@@ -154,3 +154,59 @@ footer a { color: var(--text); margin: 0 10px; display: inline-block; padding: 1
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ===== Experiencia móvil ===== */
+.burger, .hint { display: none; }
+@media (max-width: 900px) {
+  body { font-size: 16px; }
+  .bar { min-height: 64px; gap: 10px; }
+  .bar .logo img { height: 48px; }
+
+  /* Menú hamburguesa */
+  .burger {
+    display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
+    background: none; border: 1px solid var(--line); border-radius: 4px; cursor: pointer;
+  }
+  .burger span, .burger span::before, .burger span::after {
+    content: ""; display: block; width: 22px; height: 2px; background: var(--text); transition: transform .2s;
+  }
+  .burger span { position: relative; }
+  .burger span::before { position: absolute; top: -7px; }
+  .burger span::after { position: absolute; top: 7px; }
+  header.open .burger span { background: transparent; }
+  header.open .burger span::before { transform: translateY(7px) rotate(45deg); }
+  header.open .burger span::after { transform: translateY(-7px) rotate(-45deg); }
+  header.open nav {
+    display: flex; flex-direction: column; gap: 0; position: absolute; inset: 100% 0 auto 0;
+    background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 20px 16px;
+    max-height: calc(100dvh - 64px); overflow-y: auto;
+  }
+  header.open nav a { padding: 16px 0; font-size: 18px; border-bottom: 1px solid var(--line); }
+
+  /* Hero: fotos primero visibles, botones a todo el ancho */
+  .hero { padding-top: 28px; }
+  .hero .wrap { gap: 28px; }
+  .hero-pics img { aspect-ratio: 1; }
+  .hero-pics img:last-child { margin-top: 0; }
+  .cta-row .btn { flex: 1 1 100%; min-height: 52px; }
+  .rating { flex-wrap: wrap; }
+
+  .stats div { padding: 20px 6px; }
+  .stats span { font-size: 10px; letter-spacing: 1px; }
+
+  /* Carruseles deslizables con el dedo */
+  .swipe {
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-inline: -20px; padding: 0 20px 8px; scroll-padding-inline: 20px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * { flex: 0 0 82%; scroll-snap-align: start; }
+  .gallery.swipe > img { flex-basis: 72%; }
+  .hint { display: block; margin: 10px 0 0; font-size: 13px; color: var(--muted); }
+
+  .split img { aspect-ratio: 4/3; }
+  .map iframe { min-height: 280px; }
+  summary { font-size: 1rem; }
+  footer a { margin: 0 6px; }
+}

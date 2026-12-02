@@ -34,12 +34,13 @@
 <header>
   <div class="wrap bar">
     <a class="logo" href="#top" aria-label="Armani Barber Shop"><img src="assets/logo.png" alt="Armani Barber Shop logo, since 2010" width="682" height="600"></a>
-    <nav aria-label="Main">
+    <nav id="nav" aria-label="Main">
       <a href="#services">Services</a><a href="#about">About</a><a href="#gallery">Gallery</a>
       <a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </nav>
     <a class="lang" href="es/" hreflang="es" lang="es">Español</a>
     <a class="btn" href="https://booksy.com/en-us/1100585_armani-barber-shop_barber-shop_22412_boston" rel="noopener">Book Appointment</a>
+    <button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span></button>
   </div>
 </header>
 
@@ -104,7 +105,8 @@
     <span class="eyebrow">Gallery</span>
     <h2>Fresh cuts from our chairs</h2>
     <p class="lead">Real clients, real results. Skin fades, taper fades, textured crops, scissor cuts and beard lineups done at our South Boston shop.</p>
-    <div class="gallery"><img src="assets/cut-1.webp" alt="Low taper fade with waves" width="800" height="800" loading="lazy"><img src="assets/cut-2.webp" alt="Mid skin fade with slick back" width="800" height="800" loading="lazy"><img src="assets/cut-3.webp" alt="Textured curly top with taper fade" width="800" height="800" loading="lazy"><img src="assets/cut-4.webp" alt="Side-part pompadour with beard fade" width="800" height="800" loading="lazy"><img src="assets/cut-5.webp" alt="Side part scissor cut with low fade" width="800" height="800" loading="lazy"><img src="assets/cut-6.webp" alt="Mid fade with groomed beard" width="800" height="800" loading="lazy"><img src="assets/cut-7.webp" alt="Low taper with textured quiff" width="800" height="800" loading="lazy"><img src="assets/cut-8.webp" alt="High skin fade crew cut" width="800" height="800" loading="lazy"></div>
+    <div class="gallery swipe"><img src="assets/cut-1.webp" alt="Low taper fade with waves" width="800" height="800" loading="lazy"><img src="assets/cut-2.webp" alt="Mid skin fade with slick back" width="800" height="800" loading="lazy"><img src="assets/cut-3.webp" alt="Textured curly top with taper fade" width="800" height="800" loading="lazy"><img src="assets/cut-4.webp" alt="Side-part pompadour with beard fade" width="800" height="800" loading="lazy"><img src="assets/cut-5.webp" alt="Side part scissor cut with low fade" width="800" height="800" loading="lazy"><img src="assets/cut-6.webp" alt="Mid fade with groomed beard" width="800" height="800" loading="lazy"><img src="assets/cut-7.webp" alt="Low taper with textured quiff" width="800" height="800" loading="lazy"><img src="assets/cut-8.webp" alt="High skin fade crew cut" width="800" height="800" loading="lazy"></div>
+    <p class="hint">Swipe to see more →</p>
   </div>
 </section>
 
@@ -113,7 +115,8 @@
     <span class="eyebrow">Reviews</span>
     <h2>Rated 4.8 out of 5 by 365 clients</h2>
     <p class="lead">People drive in from across Greater Boston for a cut here. This is what they say.</p>
-    <div class="cards"><blockquote class="card" lang="en"><span class="stars" aria-hidden="true">★★★★★</span><p>“Best place for a real, clean, stylish haircut! We drove all the way from Hingham to the best haircuts!”</p><cite>Perry Bonnet · Customer</cite></blockquote><blockquote class="card" lang="en"><span class="stars" aria-hidden="true">★★★★★</span><p>“One of the best barber Wilson he’s killing it and on top of that the place is nice and clean best service in South boston.”</p><cite>Jonnack Gutierrez · Customer</cite></blockquote><blockquote class="card" lang="en"><span class="stars" aria-hidden="true">★★★★★</span><p>“Got well what i was describing and even ask me questions related to the style I asked for. I got a lot of compliments afterwards.”</p><cite>Karl D · Customer</cite></blockquote></div>
+    <div class="cards swipe"><blockquote class="card" lang="en"><span class="stars" aria-hidden="true">★★★★★</span><p>“Best place for a real, clean, stylish haircut! We drove all the way from Hingham to the best haircuts!”</p><cite>Perry Bonnet · Customer</cite></blockquote><blockquote class="card" lang="en"><span class="stars" aria-hidden="true">★★★★★</span><p>“One of the best barber Wilson he’s killing it and on top of that the place is nice and clean best service in South boston.”</p><cite>Jonnack Gutierrez · Customer</cite></blockquote><blockquote class="card" lang="en"><span class="stars" aria-hidden="true">★★★★★</span><p>“Got well what i was describing and even ask me questions related to the style I asked for. I got a lot of compliments afterwards.”</p><cite>Karl D · Customer</cite></blockquote></div>
+    <p class="hint">Swipe to see more →</p>
   </div>
 </section>
 
@@ -172,5 +175,11 @@
   <a class="btn ghost" href="tel:+16172690607">Call</a>
   <a class="btn" href="https://booksy.com/en-us/1100585_armani-barber-shop_barber-shop_22412_boston" rel="noopener">Book Appointment</a>
 </div>
+<script>
+const b = document.querySelector('.burger'), h = document.querySelector('header');
+const menu = open => { h.classList.toggle('open', open); b.setAttribute('aria-expanded', open); };
+b.onclick = () => menu(!h.classList.contains('open'));
+document.querySelectorAll('#nav a').forEach(a => a.onclick = () => menu(false));
+</script>
 </body>
 </html>
